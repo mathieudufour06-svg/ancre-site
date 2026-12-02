@@ -607,7 +607,7 @@
       .nav-right { gap: .8rem; }
       .nav-burger { display: flex; }
       .nav-links {
-        display: none; position: fixed; top: 100%; left: 0; right: 0;
+        display: none; position: fixed; top: 62px; left: 0; right: 0;
         flex-direction: column; gap: 0; padding: .6rem 1.5rem 1.4rem;
         background: rgba(10,10,10,.97); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
         border-bottom: 1px solid var(--border); box-shadow: 0 24px 48px rgba(0,0,0,.55);
@@ -630,6 +630,11 @@
     @media (max-width: 640px) {
       .grid { grid-template-columns: 1fr; }
       .hero-h1 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+      .sb-field { flex: 1 1 100%; padding: .85rem 1.2rem; }
+      .explore-bar { flex-wrap: wrap; overflow-x: visible; padding: 0 1.2rem; }
+      .eb-left { order: 1; border-right: none; margin-right: 0; padding: .8rem 0; }
+      .view-toggle-wrap { order: 2; margin-left: auto; padding-left: 0; border-left: none; }
+      .eb-chips { order: 3; flex: 1 1 100%; padding: 0 0 .8rem; }
     }
 
     /* ─────────────────── STYLE CHIPS ─────────────────── */
@@ -1318,6 +1323,10 @@
   function updateCounts() {
     const n = filtered.length;
     ['rc-fr','rc-en','msb-count','msb-count-en'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = n; });
+    [['rcount-fr',' artiste',' artistes'],['rcount-en',' artist',' artists']].forEach(([id, one, many]) => {
+      const box = document.getElementById(id);
+      if (box && box.lastChild && box.lastChild.nodeType === 3) box.lastChild.nodeValue = n === 1 ? one : many;
+    });
   }
 
   async function loadArtists() {
