@@ -413,7 +413,13 @@
       padding: 0; max-width: none;
     }
     #map-panel.hidden { display: none; }
-    #leaflet-map { flex: 1; min-height: 0; z-index: 1; }
+    .map-wrap { flex: 1; min-height: 0; position: relative; display: flex; }
+    #leaflet-map { flex: 1; min-height: 0; height: 100%; z-index: 1; }
+    /* Fond de carte sombre : tuiles OpenStreetMap (sans clé) assombries par filtre */
+    .osm-dark { filter: invert(1) hue-rotate(180deg) grayscale(.55) brightness(.78) contrast(1.05); }
+    .map-empty { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); z-index: 500; width: min(360px, calc(100% - 2rem)); text-align: center; padding: 1.4rem 1.4rem 1.5rem; background: rgba(10,10,10,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--border-2); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+    .map-empty .launch-h { font-size: 1.05rem; margin: .5rem 0 1rem; }
+    .sb-empty { padding: 1.4rem 1.5rem; font-size: .8rem; line-height: 1.6; color: var(--ash); }
 
     /* Leaflet overrides — dark theme */
     .leaflet-container { background: var(--ink-2) !important; }
@@ -628,7 +634,7 @@
       .view-panel { padding: 0 1.5rem 4rem; }
       .grid { grid-template-columns: repeat(2,1fr); gap: 1rem; }
       #map-panel { flex-direction: column; height: auto; }
-      #leaflet-map { height: 55vw; min-height: 300px; }
+      .map-wrap { flex: none; height: 55vw; min-height: 300px; }
       .map-sidebar { width: 100%; height: 300px; border-left: none; border-top: 1px solid var(--border); }
       .reg-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
       footer { padding: 2rem 1.5rem; flex-direction: column; align-items: center; text-align: center; }
@@ -1053,7 +1059,7 @@
 
   <!-- ══════════ MAP VIEW ══════════ -->
   <div id="map-panel" class="hidden">
-    <div id="leaflet-map"></div>
+    <div class="map-wrap"><div id="leaflet-map"></div><div class="map-empty" id="map-empty" hidden></div></div>
     <div class="map-sidebar">
       <div class="map-sidebar-header">
         <div class="map-sidebar-title" id="msb-title-fr">Artistes sur la carte</div>
@@ -1519,9 +1525,9 @@
         zoomControl: true,
         attributionControl: true,
       });
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        className: 'osm-dark',
         maxZoom: 19,
       }).addTo(lfMap);
     }
@@ -1565,6 +1571,15 @@
 
   function renderSidebar() {
     const list = document.getElementById('sidebar-list');
+    const me = document.getElementById('map-empty');
+    const none = !filtered.some(a => typeof a.lat === 'number' && typeof a.lng === 'number');
+    if (me) {
+      me.hidden = !none;
+      me.innerHTML = none ? `<div class="launch-ey">${tr('Lancement', 'Launching')}</div>
+        <div class="launch-h">${tr('Les premiers artistes arrivent. Sois parmi les fondateurs.', 'The first artists are arriving. Be one of the founders.')}</div>
+        <a class="fsubmit launch-cta" href="/artiste">${tr('Créer mon profil artiste →', 'Create my artist profile →')}</a>` : '';
+    }
+    if (!filtered.length) { list.innerHTML = `<div class="sb-empty">${tr('Aucun artiste pour le moment. Les profils apparaîtront ici, sur la carte, dès leur arrivée.', 'No artists yet. Profiles will appear here and on the map as soon as they join.')}</div>`; return; }
     list.innerHTML = filtered.map(a => `
       <div class="scard" data-id="${a.id}"
            onclick="selectArtist(${a.id})"
