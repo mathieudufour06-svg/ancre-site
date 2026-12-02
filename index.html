@@ -352,6 +352,12 @@
       background: linear-gradient(180deg, transparent 35%, rgba(10,10,10,.96) 100%);
     }
     .grid-msg { grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center; color: var(--ash); font-family: 'Space Mono', monospace; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--border); background: radial-gradient(circle at 50% 0%, var(--gold-glow), transparent 70%), var(--ink-2); box-shadow: inset 0 1px 0 rgba(245,240,232,.03); }
+    .launch-box { grid-column: 1 / -1; text-align: center; padding: 2.4rem 1.5rem; border: 1px solid var(--border-2); background: radial-gradient(ellipse at 50% 0%, rgba(200,169,110,.1), transparent 70%), var(--ink-3); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .launch-ey { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: .8rem; }
+    .launch-h { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 4vw, 1.9rem); color: var(--ivory); margin-bottom: 1.4rem; }
+    .launch-cta { display: inline-flex; width: auto; padding: 1rem 1.8rem; text-decoration: none; }
+    .acard-example { cursor: default; opacity: .55; border-style: dashed; pointer-events: none; }
+    .acard-example .acard-badge { border-style: dashed; }
     .grid-retry { margin-top: 1.2rem; background: transparent; border: 1px solid var(--border-2); color: var(--ivory); font-family: 'Space Mono', monospace; font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; padding: .8rem 1.4rem; cursor: pointer; transition: border-color .3s cubic-bezier(.2,.8,.2,1), color .3s cubic-bezier(.2,.8,.2,1); }
     .grid-retry:hover { border-color: var(--ash); }
     .acard-initial { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 4.5rem; color: var(--gold-dim); opacity: .55; pointer-events: none; text-shadow: 0 0 40px var(--gold-glow); }
@@ -1408,6 +1414,30 @@
   }
 
   /* ───── GRID ───── */
+  /* Lancement : aucun vrai profil encore. Cartes « Exemple » clairement marquées, sans contact. */
+  function launchHtml() {
+    const ex = [
+      [tr('Nom de l\'artiste', 'Artist name'), tr('Ta région', 'Your region'), tr('Ton style', 'Your style')],
+      [tr('Nom de l\'artiste', 'Artist name'), tr('Ta région', 'Your region'), tr('Ton style', 'Your style')],
+      [tr('Nom de l\'artiste', 'Artist name'), tr('Ta région', 'Your region'), tr('Ton style', 'Your style')]
+    ];
+    return `<div class="launch-box">
+        <div class="launch-ey">${tr('Lancement', 'Launching')}</div>
+        <div class="launch-h">${tr('Les premiers artistes arrivent. Sois parmi les fondateurs.', 'The first artists are arriving. Be one of the founders.')}</div>
+        <a class="fsubmit launch-cta" href="/artiste">${tr('Créer mon profil artiste →', 'Create my artist profile →')}</a>
+      </div>` + ex.map((e, i) => `
+      <div class="acard acard-example" style="animation-delay:${i*.06}s" aria-label="${tr('Exemple de profil', 'Profile example')}">
+        <div class="acard-img">
+          <span class="acard-badge">${tr('Exemple', 'Example')}</span>
+          <div class="acard-img-inner"></div><span class="acard-initial">◆</span>
+        </div>
+        <div class="acard-body">
+          <div class="acard-top"><span class="acard-name">${e[0]}</span><span class="acard-region">${e[1]}</span></div>
+          <div class="acard-style">${e[2]}</div>
+        </div>
+      </div>`).join('');
+  }
+
   function renderGrid() {
     const g = document.getElementById('grid');
     if (!g) return;
@@ -1416,7 +1446,8 @@
         g.innerHTML = `<div class="grid-msg">${tr('Les artistes ne peuvent pas être chargés pour le moment.', 'Artists can\'t be loaded right now.')}<br><button type="button" class="grid-retry" onclick="loadArtists()">${tr('Réessayer', 'Try again')}</button></div>`;
         return;
       }
-      g.innerHTML = `<div class="grid-msg">${ARTISTS.length ? tr('Aucun artiste ne correspond à ces filtres pour le moment.', 'No artist matches these filters yet.') + `<br><button type="button" class="grid-retry" onclick="resetFilters()">${tr('Réinitialiser les filtres', 'Reset filters')}</button>` : tr('Les premiers artistes arrivent bientôt.', 'The first artists are coming soon.') + `<br><a class="grid-retry" href="/artiste">${tr('Créer mon profil artiste →', 'Create my artist profile →')}</a>`}</div>`;
+      if (!ARTISTS.length) { g.innerHTML = launchHtml(); return; }
+      g.innerHTML = `<div class="grid-msg">${tr('Aucun artiste ne correspond à ces filtres pour le moment.', 'No artist matches these filters yet.')}<br><button type="button" class="grid-retry" onclick="resetFilters()">${tr('Réinitialiser les filtres', 'Reset filters')}</button></div>`;
       return;
     }
     g.innerHTML = filtered.map((a, i) => `
