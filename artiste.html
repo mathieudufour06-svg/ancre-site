@@ -329,17 +329,9 @@
     <!-- FORM CARD -->
     <div class="form-card">
 
-      <!-- Hidden Netlify form (for bot detection) -->
-      <form name="inscription-artiste" netlify netlify-honeypot="bot-field" hidden>
-        <input name="nom_artiste"/> <input name="studio"/> <input name="region"/>
-        <input name="instagram"/> <input name="site_web"/> <input name="email"/>
-        <input name="styles"/> <input name="prix"/> <input name="bio"/>
-        <input name="disponibilite"/>
-      </form>
-
       <!-- REAL multi-step form -->
-      <form id="main-form" name="inscription-artiste" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="inscription-artiste"/>
+      <form id="main-form" name="inscription-artiste" action="javascript:void(0)">
+        <noscript><p class="step-error">JavaScript est nécessaire pour envoyer ta candidature. Active-le et recharge la page.</p></noscript>
         <input type="hidden" name="bot-field" style="display:none"/>
         <input type="hidden" name="styles" id="hidden-styles"/>
         <input type="hidden" name="prix" id="hidden-prix"/>
