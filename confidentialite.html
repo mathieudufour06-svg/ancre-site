@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Confidentialité / Privacy — Ancré dans la peau</title>
+  <meta name="description" content="Politique de confidentialité d'Ancré dans la peau / Privacy policy."/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://ancredanslapeau.ca/confidentialite"/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+  <meta name="theme-color" content="#0A0A0A"/>
+  <style>
+    :root { --ink:#0A0A0A; --ink-3:#181614; --gold:#C8A96E; --gold-hi:#E2C07A; --ivory:#F5F0E8; --ash:#A39D92; --border:#272320; --border-2:#353028; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at 50% 0%, #1a1612 0%, var(--ink) 60%);
+      color: var(--ivory); font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.7; min-height: 100vh;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .back, .lang button {
+      font-family: 'Space Mono', ui-monospace, monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none; background: none; border: 1px solid var(--border-2);
+      padding: .8rem 1rem; min-height: 44px; display: inline-flex; align-items: center; cursor: pointer;
+    }
+    .lang { display: flex; }
+    .lang button.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+    .back:focus-visible, .lang button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: clamp(2rem, 6vw, 2.8rem); margin: 0 0 .5rem; }
+    h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 1.25rem; color: var(--gold); margin: 2.4rem 0 .6rem; }
+    p, li { color: var(--ash); font-size: .98rem; }
+    li { margin-bottom: .4rem; }
+    a { color: var(--gold); }
+    .upd { font-size: .8rem; color: var(--ash); }
+    [data-l="en"] { display: none; }
+    html[lang="en"] [data-l="fr"] { display: none; }
+    html[lang="en"] [data-l="en"] { display: block; }
+    html[lang="en"] li[data-l="en"] { display: list-item; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="back" href="/">← Ancré dans la peau</a>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" id="b-fr" class="active" onclick="L('fr')">FR</button>
+      <button type="button" id="b-en" onclick="L('en')">EN</button>
+    </div>
+  </div>
+
+  <section data-l="fr">
+    <h1>Politique de confidentialité</h1>
+    <p class="upd">Dernière mise à jour : 2 décembre 2026</p>
+
+    <h2>Qui est responsable</h2>
+    <p>Ancré dans la peau (ancredanslapeau.ca) est exploité par Mathieu Dufour, responsable de la protection des renseignements personnels. Pour toute question ou demande : <a href="mailto:info.ancredanslapeau@gmail.com">info.ancredanslapeau@gmail.com</a>.</p>
+
+    <h2>Ce que nous recueillons</h2>
+    <ul>
+      <li><strong>Formulaire « Je suis artiste » :</strong> nom d'artiste, studio, région, Instagram, site web, courriel, styles, fourchette de prix, biographie et disponibilité. Tu choisis ce que tu écris.</li>
+      <li><strong>Mesure d'audience (Google Analytics) :</strong> pages visitées et données techniques de navigation, <em>seulement si tu cliques sur « Accepter »</em>. Sans ton accord, l'outil n'est pas chargé.</li>
+    </ul>
+    <p>Les visiteurs qui cherchent un artiste n'ont aucun compte à créer et ne nous fournissent aucun renseignement personnel.</p>
+
+    <h2>Pourquoi</h2>
+    <p>Les renseignements du formulaire servent à évaluer ta candidature, à te contacter et, une fois ton profil validé et avec ton accord, à le publier sur le site. Les statistiques servent à améliorer le site.</p>
+
+    <h2>Où et combien de temps</h2>
+    <p>Les candidatures sont stockées chez Supabase (infrastructure hébergée hors Québec, aux États-Unis). Elles ne sont pas lisibles publiquement. Nous les conservons le temps nécessaire à l'évaluation et à la gestion de ton profil, puis les supprimons sur demande.</p>
+
+    <h2>Tes droits</h2>
+    <p>Tu peux demander d'accéder à tes renseignements, de les corriger, de les faire supprimer ou de retirer ton consentement, en écrivant à l'adresse ci-dessus. Tu peux changer ton choix sur la mesure d'audience en effaçant les données du site dans ton navigateur : le bandeau réapparaîtra.</p>
+
+    <h2>Partage</h2>
+    <p>Nous ne vendons pas tes renseignements. Seuls les fournisseurs techniques mentionnés (Supabase, Google Analytics si accepté, hébergement GitHub Pages) interviennent.</p>
+  </section>
+
+  <section data-l="en">
+    <h1>Privacy policy</h1>
+    <p class="upd">Last updated: December 2, 2026</p>
+
+    <h2>Who is responsible</h2>
+    <p>Ancré dans la peau (ancredanslapeau.ca) is operated by Mathieu Dufour, who is in charge of personal information protection. Questions or requests: <a href="mailto:info.ancredanslapeau@gmail.com">info.ancredanslapeau@gmail.com</a>.</p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>“I'm an artist” form:</strong> artist name, studio, region, Instagram, website, email, styles, price range, bio and availability. You decide what you write.</li>
+      <li><strong>Audience measurement (Google Analytics):</strong> pages visited and technical browsing data, <em>only if you click “Accept”</em>. Without your consent the tool is not loaded.</li>
+    </ul>
+    <p>Visitors looking for an artist do not create an account and give us no personal information.</p>
+
+    <h2>Why</h2>
+    <p>Form information is used to review your application, contact you and, once your profile is approved and with your agreement, publish it on the site. Statistics are used to improve the site.</p>
+
+    <h2>Where and how long</h2>
+    <p>Applications are stored with Supabase (infrastructure hosted outside Québec, in the United States). They are not publicly readable. We keep them as long as needed to review and manage your profile, and delete them on request.</p>
+
+    <h2>Your rights</h2>
+    <p>You may ask to access, correct or delete your information, or withdraw your consent, by writing to the address above. You can change your analytics choice by clearing this site's data in your browser: the banner will reappear.</p>
+
+    <h2>Sharing</h2>
+    <p>We do not sell your information. Only the technical providers listed (Supabase, Google Analytics if accepted, GitHub Pages hosting) are involved.</p>
+  </section>
+</main>
+<script>
+  function L(l){
+    document.documentElement.lang=l;
+    document.getElementById('b-fr').classList.toggle('active',l==='fr');
+    document.getElementById('b-en').classList.toggle('active',l==='en');
+    try{localStorage.setItem('ancre-lang',l);}catch(e){}
+  }
+  (function(){var l=null;try{l=localStorage.getItem('ancre-lang');}catch(e){}
+    if(l)L(l);})();
+</script>
+</body>
+</html>
