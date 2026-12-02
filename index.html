@@ -583,7 +583,7 @@
     .foot-links { display: flex; gap: 1.8rem; }
     .foot-link { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ash); text-decoration: none; transition: color .25s; }
     .foot-link:hover { color: var(--gold); }
-    .foot-copy { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--border-2); }
+    .foot-copy { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ash-2); }
 
     /* ─────────────────── REVEAL ─────────────────── */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1); }
@@ -631,7 +631,9 @@
       #leaflet-map { height: 55vw; min-height: 300px; }
       .map-sidebar { width: 100%; height: 300px; border-left: none; border-top: 1px solid var(--border); }
       .reg-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
-      footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: center; text-align: center; }
+      .foot-links { flex-wrap: wrap; justify-content: center; gap: .1rem 1.4rem; }
+      .foot-link { padding: .75rem 0; overflow-wrap: anywhere; }
     }
     @media (max-width: 640px) {
       .grid { grid-template-columns: 1fr; }
@@ -1151,11 +1153,11 @@
       </div>
       <div class="about-img-stack reveal">
         <img class="about-img-main"
-          src="https://images.unsplash.com/photo-1509639954935-cf8e5bede398?w=700&q=80&auto=format&fit=crop"
-          alt="Artiste tatoueur au travail" />
+          src="/assets/homme%20qui%20dessine%20tattoo.webp" width="896" height="1344" loading="lazy" decoding="async"
+          alt="Artiste tatoueur au travail dans son studio" />
         <img class="about-img-accent"
-          src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=500&q=80&auto=format&fit=crop"
-          alt="Détail d'un tatouage" />
+          src="/assets/machine%20tatouer.jpg" width="612" height="408" loading="lazy" decoding="async"
+          alt="Machine à tatouer tenue par une main gantée" />
         <div class="about-gold-line"></div>
       </div>
     </div>
