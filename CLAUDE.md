@@ -7,12 +7,13 @@ Instructions de développement pour Claude. Lire avant de modifier quoi que ce s
 ## Stack technique
 
 - **HTML/CSS/JS Vanilla** — zéro framework, zéro bundler
-- **Fichier unique** : `index.html` (tout-en-un : HTML + CSS + JS)
-- **Page artiste** : `artiste.html` (formulaire d'inscription multi-étapes)
-- **Hébergement** : Netlify (branche `main` = production)
-- **Repo GitHub** : `mathieudufour06-svg/ancre-site` (branche `v2` → merge sur `main`)
+- **Pages** : `index.html` (accueil, tout-en-un), `artiste.html` (inscription artiste, FR/EN), `confidentialite.html` (Loi 25)
+- **Hébergement** : **GitHub Pages** depuis la branche `main` (fichier `CNAME`). Un push/merge sur `main` publie immédiatement. Netlify n'est PAS en production.
+- **Repo GitHub** : `mathieudufour06-svg/ancre-site`. Travailler sur une branche + PR; ne jamais pousser directement sur `main` sans accord de Matty.
 - **Domaine** : ancredanslapeau.ca
-- **Formulaires** : Netlify Forms (`data-netlify="true"`, name `inscription-artiste`)
+- **Base de données** : Supabase, projet `aulmzckrayfilbhakmik`. Les artistes sont lus depuis la table `artistes` (RLS : actifs seulement, colonnes publiques). Les inscriptions sont écrites dans `inscriptions_artistes` (insertion anonyme seulement, `statut='nouveau'`).
+- **Formulaires** : JS + Supabase REST. Le succès ne s'affiche que sur HTTP 201. Netlify Forms ne fonctionne pas sur GitHub Pages : ne pas l'utiliser.
+- **Mesure d'audience** : GA4 chargé seulement après consentement (bandeau Loi 25).
 - **Carte** : Leaflet.js + tuiles CartoDB Dark (`dark_all`)
 - **Analytics** : GA4 `G-14D6EFLX0H`
 
@@ -71,7 +72,8 @@ Instructions de développement pour Claude. Lire avant de modifier quoi que ce s
 - Variables globales : `ARTISTS`, `lfMap`, `lfMarkers`, `filtered`, `curView`, `activeId`
 - Fonctions clés : `applyFilters()`, `setView(v)`, `initMap()`, `updateMap(resetView)`, `selectArtist(id)`
 - Bilingue FR/EN : IDs avec suffixe `-fr` / `-en`, toggles via `setLang('fr'|'en')`
-- `data-netlify` : toujours inclure le form caché + `form-name` hidden input
+- Données du formulaire artiste : les valeurs stockées (région, styles, disponibilité) restent en français même en mode EN
+- Le logo (SVG base64 dans le HTML) ne se modifie jamais
 
 ---
 
@@ -87,28 +89,20 @@ Instructions de développement pour Claude. Lire avant de modifier quoi que ce s
 
 ---
 
-## Données artistes (ARTISTS array)
+## Données artistes
 
-Chaque artiste doit avoir :
-```js
-{ id, name, region, rKey, style, sKey, price, pKey, rating, verified,
-  img, lat, lng, styles[], years, tattoos, instagram, bio, portfolio[] }
-```
-
-`pKey` : 1=`$`, 2=`$$`, 3=`$$$`  
-`rKey` : slug minuscule de la région (ex: `montreal`, `laurentides`)  
-`sKey` : slug minuscule du style principal
+Aucun profil fictif. `ARTISTS` est rempli au chargement depuis Supabase (voir `loadArtists`). Pas de notes ni de badges inventés : seuls `verifie` et `emergent` viennent de la base.
 
 ---
 
 ## Déploiement
 
 ```bash
-# Depuis /tmp/ancre-push (clone du repo)
-git add .
-git commit -m "feat/fix: description"
-git push origin v2        # branche de dev
-git push origin v2:main   # → Netlify redéploie automatiquement
+git checkout -b ma-branche
+# ... modifications + tests ...
+git push -u origin ma-branche   # ouvrir une PR; la branche ne publie rien
+# Merge de la PR dans main = publication GitHub Pages (~1 min)
 ```
 
-Token GitHub (scope repo) : disponible dans les notes de session si nécessaire.
+Retour arrière : l'étiquette `pre-audit-2026-11-18` pointe vers la version d'avant la Phase 1.
+Ne jamais écrire de jeton ou de clé secrète dans ce dépôt (la clé `sb_publishable_…` est publique par conception).

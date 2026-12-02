@@ -2,8 +2,16 @@
 <html lang="fr">
 <head>
   <!-- GA4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-14D6EFLX0H"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-14D6EFLX0H');</script>
+  <script>
+    /* Loi 25 : GA4 ne se charge qu'après consentement explicite */
+    window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+    window.loadAnalytics=function(){
+      if(window.__gaLoaded)return;window.__gaLoaded=true;
+      var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id=G-14D6EFLX0H';document.head.appendChild(t);
+      gtag('js',new Date());gtag('config','G-14D6EFLX0H',{anonymize_ip:true});
+    };
+    try{if(localStorage.getItem('ancre-consent')==='yes')window.loadAnalytics();}catch(e){}
+  </script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Ancré dans la peau — Artistes tatoueurs au Québec</title>
@@ -107,7 +115,7 @@
     .nav-brand em { font-style: italic; color: var(--gold); }
     .nav-right { display: flex; align-items: center; gap: 2.2rem; }
     .nav-link {
-      font-family: 'Space Mono', monospace; font-size: .56rem;
+      font-family: 'Space Mono', monospace; font-size: .62rem;
       letter-spacing: .22em; text-transform: uppercase;
       color: var(--ash); text-decoration: none; transition: color .25s;
     }
@@ -117,10 +125,43 @@
     }
     .lang-btn {
       background: none; border: none;
-      font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .1em;
+      font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .1em;
       color: var(--ash); padding: .38rem .72rem; cursor: pointer; transition: all .22s;
     }
     .lang-btn.active { background: var(--gold); color: var(--ink); }
+    .nav-links { display: contents; }
+    .nav-burger {
+      display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+      width: 44px; height: 44px; background: none; border: 1px solid var(--border-2); cursor: pointer; padding: 0;
+    }
+    .nav-burger span { display: block; width: 18px; height: 1px; background: var(--ivory); transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+    .nav.open .nav-burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav.open .nav-burger span:nth-child(2) { opacity: 0; }
+    .nav.open .nav-burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .nav-burger:focus-visible, .lang-btn:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .lang-btn { min-height: 36px; }
+
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+    .consent {
+      position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 9999; max-width: 560px;
+      background: rgba(17,17,17,.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-2); padding: 1.2rem 1.3rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 1px 0 rgba(245,240,232,.04);
+      font-size: .82rem; line-height: 1.55; color: var(--ivory);
+    }
+    .consent p { margin: 0 0 1rem; color: var(--ash); }
+    .consent a { color: var(--gold); }
+    .consent-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .consent button {
+      font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase;
+      padding: .9rem 1.2rem; min-height: 44px; cursor: pointer; border: 1px solid var(--border-2);
+      background: transparent; color: var(--ivory); transition: all .25s cubic-bezier(.2,.8,.2,1);
+    }
+    .consent button.ok { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+    .consent button:hover { border-color: var(--ash); }
+    .consent button.ok:hover { background: var(--gold-hi); }
+    .consent button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
     /* ─────────────────── HERO ─────────────────── */
     .hero {
@@ -167,7 +208,7 @@
     }
     .eyebrow-line { height: 1px; width: 26px; background: var(--gold); }
     .eyebrow-text {
-      font-family: 'Space Mono', monospace; font-size: .56rem;
+      font-family: 'Space Mono', monospace; font-size: .62rem;
       letter-spacing: .38em; text-transform: uppercase; color: var(--gold);
     }
     .hero-h1 {
@@ -206,7 +247,7 @@
     .sb-field:hover { background: rgba(200,169,110,.04); }
     .sb-field + .sb-field { border-left: 1px solid var(--border); }
     .sb-label {
-      font-family: 'Space Mono', monospace; font-size: .5rem;
+      font-family: 'Space Mono', monospace; font-size: .62rem;
       letter-spacing: .24em; text-transform: uppercase; color: var(--gold);
       display: block; margin-bottom: .28rem;
     }
@@ -230,7 +271,7 @@
     .hero-scroll-hint {
       position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: .45rem;
-      font-family: 'Space Mono', monospace; font-size: .5rem;
+      font-family: 'Space Mono', monospace; font-size: .62rem;
       letter-spacing: .3em; text-transform: uppercase; color: var(--ash);
       opacity: 0; animation: aUp 1s 1.4s both; z-index: 3;
     }
@@ -251,7 +292,7 @@
     .chip {
       background: none; border: 1px solid var(--border);
       color: var(--ash); font-family: 'Space Mono', monospace;
-      font-size: .5rem; letter-spacing: .14em; text-transform: uppercase;
+      font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
       padding: .4rem .9rem; cursor: pointer; white-space: nowrap;
       transition: all .22s cubic-bezier(.2,.8,.2,1); flex-shrink: 0;
     }
@@ -259,13 +300,13 @@
     .chip.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
     .view-toggle-wrap { margin-left: auto; padding-left: 1.2rem; border-left: 1px solid var(--border); flex-shrink: 0; }
     .view-toggle { display: flex; background: var(--ink-3); border: 1px solid var(--border-2); border-radius: 50px; padding: 3px; gap: 2px; }
-    .vt-btn { display: flex; align-items: center; gap: .45rem; background: none; border: none; font-family: 'Space Mono', monospace; font-size: .52rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); padding: .45rem 1.05rem; cursor: pointer; border-radius: 50px; transition: all .28s cubic-bezier(.2,.8,.2,1); }
+    .vt-btn { display: flex; align-items: center; gap: .45rem; background: none; border: none; font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); padding: .45rem 1.05rem; cursor: pointer; border-radius: 50px; transition: all .28s cubic-bezier(.2,.8,.2,1); }
     .vt-btn svg { width: 13px; height: 13px; fill: currentColor; }
     .vt-btn:hover { color: var(--ivory); }
     .vt-btn.active { background: var(--gold); color: var(--ink); }
 
     /* ─────────────────── MAIN LAYOUT ─────────────────── */
-    .results-count { font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ash); }
+    .results-count { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ash); }
     .results-count strong { color: var(--gold); font-size: .7rem; }
 
     /* ─────────────────── GRID VIEW ─────────────────── */
@@ -318,7 +359,7 @@
       position: absolute; top: .85rem; left: .85rem; z-index: 2;
       background: rgba(10,10,10,.88); backdrop-filter: blur(8px);
       border: 1px solid var(--gold); color: var(--gold);
-      font-family: 'Space Mono', monospace; font-size: .48rem; letter-spacing: .18em; text-transform: uppercase;
+      font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
       padding: .26rem .56rem; transition: background .35s, color .35s;
     }
     .acard:hover .acard-badge { background: var(--gold); color: var(--ink); }
@@ -341,7 +382,7 @@
     .acard-action {
       flex: 1; background: rgba(10,10,10,.95); backdrop-filter: blur(8px);
       border: none; color: var(--ivory);
-      font-family: 'Space Mono', monospace; font-size: .48rem; letter-spacing: .2em; text-transform: uppercase;
+      font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
       padding: .7rem; cursor: pointer; transition: background .22s, color .22s;
     }
     .acard-action:hover { background: var(--gold); color: var(--ink); }
@@ -349,7 +390,7 @@
     .acard-body { padding: 1.1rem 1.15rem 1.4rem; }
     .acard-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .38rem; }
     .acard-name { font-family: 'Playfair Display', serif; font-size: 1.18rem; font-weight: 500; }
-    .acard-region { font-family: 'Space Mono', monospace; font-size: .5rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
+    .acard-region { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ash); }
     .acard-style { font-size: .8rem; color: var(--ash); font-style: italic; margin-bottom: .9rem; }
     .acard-foot { display: flex; justify-content: space-between; align-items: center; padding-top: .85rem; border-top: 1px solid var(--border); }
     .acard-price { font-family: 'Space Mono', monospace; font-size: .7rem; color: var(--gold); }
@@ -374,7 +415,7 @@
     .leaflet-control-zoom { border: 1px solid var(--border-2) !important; }
     .leaflet-control-zoom a { background: var(--ink-3) !important; color: var(--gold) !important; border-color: var(--border) !important; }
     .leaflet-control-zoom a:hover { background: var(--ink-4) !important; }
-    .leaflet-control-attribution { background: rgba(10,10,10,.7) !important; color: var(--ash-2) !important; font-size: .5rem !important; }
+    .leaflet-control-attribution { background: rgba(10,10,10,.7) !important; color: var(--ash-2) !important; font-size: .62rem !important; }
     .leaflet-control-attribution a { color: var(--ash-2) !important; }
     .leaflet-popup-content-wrapper {
       background: rgba(10,10,10,.97) !important; color: var(--ivory) !important;
@@ -389,9 +430,9 @@
     .lf-popup { min-width: 200px; }
     .lf-popup-img { width: 100%; height: 120px; object-fit: cover; background-size: cover; background-position: center; margin-bottom: .7rem; filter: brightness(.82) saturate(.9); }
     .lf-popup-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 500; margin-bottom: .22rem; }
-    .lf-popup-style { font-family: 'Space Mono', monospace; font-size: .5rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: .18rem; }
-    .lf-popup-region { font-family: 'Space Mono', monospace; font-size: .48rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); margin-bottom: .6rem; }
-    .lf-popup-price { display: inline-block; font-family: 'Space Mono', monospace; font-size: .58rem; color: var(--gold); border: 1px solid var(--gold-dim); padding: .2rem .5rem; }
+    .lf-popup-style { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: .18rem; }
+    .lf-popup-region { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); margin-bottom: .6rem; }
+    .lf-popup-price { display: inline-block; font-family: 'Space Mono', monospace; font-size: .62rem; color: var(--gold); border: 1px solid var(--gold-dim); padding: .2rem .5rem; }
 
     /* Custom pin */
     .lf-pin {
@@ -423,7 +464,7 @@
       flex-shrink: 0;
     }
     .map-sidebar-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 400; margin-bottom: .15rem; }
-    .map-sidebar-meta { font-family: 'Space Mono', monospace; font-size: .5rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+    .map-sidebar-meta { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
     .map-sidebar-list { overflow-y: auto; flex: 1; }
     .map-sidebar-list::-webkit-scrollbar { width: 3px; }
     .map-sidebar-list::-webkit-scrollbar-track { background: var(--ink-2); }
@@ -446,9 +487,9 @@
     .scard:hover .scard-thumb { filter: brightness(.88) saturate(.9); }
     .scard-info { flex: 1; min-width: 0; }
     .scard-name { font-family: 'Playfair Display', serif; font-size: .92rem; font-weight: 500; margin-bottom: .18rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .scard-style { font-family: 'Space Mono', monospace; font-size: .48rem; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); margin-bottom: .12rem; }
-    .scard-region { font-family: 'Space Mono', monospace; font-size: .46rem; letter-spacing: .11em; text-transform: uppercase; color: var(--ash); }
-    .scard-price { font-family: 'Space Mono', monospace; font-size: .58rem; color: var(--gold); flex-shrink: 0; margin-left: auto; padding-left: .5rem; align-self: center; }
+    .scard-style { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; color: var(--gold); margin-bottom: .12rem; }
+    .scard-region { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .11em; text-transform: uppercase; color: var(--ash); }
+    .scard-price { font-family: 'Space Mono', monospace; font-size: .62rem; color: var(--gold); flex-shrink: 0; margin-left: auto; padding-left: .5rem; align-self: center; }
 
     /* ─────────────────── REGISTER SECTION ─────────────────── */
     .reg-section {
@@ -503,12 +544,12 @@
     .reg-form-box { background: var(--ink-3); border: 1px solid var(--border); border-top: 2px solid var(--gold); padding: 2.6rem; position: relative; }
     .reg-form-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-hi), transparent); opacity: .5; }
     .form-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 1.7rem; }
-    .ftab { flex: 1; background: none; border: none; color: var(--ash); font-family: 'Space Mono', monospace; font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; padding: .72rem; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .25s, border-color .25s; }
+    .ftab { flex: 1; background: none; border: none; color: var(--ash); font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; padding: .72rem; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .25s, border-color .25s; }
     .ftab.active { color: var(--gold); border-bottom-color: var(--gold); }
     .fpanel { display: none; }
     .fpanel.active { display: block; }
     .ffield { margin-bottom: 1.05rem; }
-    .flabel { display: block; font-family: 'Space Mono', monospace; font-size: .5rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: .42rem; }
+    .flabel { display: block; font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: .42rem; }
     .finput, .fselect { width: 100%; background: var(--ink-4); border: 1px solid var(--border-2); color: var(--ivory); font-family: 'DM Sans', sans-serif; font-size: .9rem; padding: .68rem .92rem; outline: none; transition: border-color .28s; }
     .finput:focus, .fselect:focus { border-color: var(--gold); }
     .finput::placeholder { color: var(--ash-2); }
@@ -516,8 +557,8 @@
     .fselect option { background: var(--ink-3); }
     .fsubmit { width: 100%; background: var(--gold); color: var(--ink); border: none; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; padding: 1.15rem; cursor: pointer; margin-top: .7rem; transition: all .32s cubic-bezier(.2,.8,.2,1); }
     .fsubmit:hover { background: var(--gold-hi); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(200,169,110,.28); letter-spacing: .26em; }
-    .fnote { font-family: 'Space Mono', monospace; font-size: .5rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dim); text-align: center; margin-top: 1rem; line-height: 1.6; }
-    .fnote { font-family: 'Space Mono', monospace; font-size: .46rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ash-2); text-align: center; margin-top: .8rem; line-height: 1.6; }
+    .fnote { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dim); text-align: center; margin-top: 1rem; line-height: 1.6; }
+    .fnote { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ash-2); text-align: center; margin-top: .8rem; line-height: 1.6; }
     .fsuccess { display: none; text-align: center; padding: 2rem; }
     .fsuccess-icon { font-size: 2.2rem; margin-bottom: .65rem; }
     .fsuccess h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: .6rem; }
@@ -534,9 +575,9 @@
     .foot-logo:hover img { opacity: .72; }
     .foot-brand { font-family: 'Playfair Display', serif; font-style: italic; color: var(--ash); font-size: .88rem; }
     .foot-links { display: flex; gap: 1.8rem; }
-    .foot-link { font-family: 'Space Mono', monospace; font-size: .52rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ash); text-decoration: none; transition: color .25s; }
+    .foot-link { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ash); text-decoration: none; transition: color .25s; }
     .foot-link:hover { color: var(--gold); }
-    .foot-copy { font-family: 'Space Mono', monospace; font-size: .48rem; letter-spacing: .18em; text-transform: uppercase; color: var(--border-2); }
+    .foot-copy { font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--border-2); }
 
     /* ─────────────────── REVEAL ─────────────────── */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .85s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.2,.8,.2,1); }
@@ -554,7 +595,7 @@
     .reg-cta-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--ivory); font-weight: 500; margin-bottom: 1.2rem; }
     .reg-cta-steps { list-style: none; counter-reset: s; margin: 0 0 2rem; padding: 0; }
     .reg-cta-steps li { counter-increment: s; display: flex; gap: .9rem; align-items: baseline; padding: .75rem 0; border-bottom: 1px solid var(--border); color: var(--ash); font-size: .9rem; line-height: 1.5; }
-    .reg-cta-steps li::before { content: counter(s, decimal-leading-zero); font-family: 'Space Mono', monospace; font-size: .6rem; letter-spacing: .2em; color: var(--gold); }
+    .reg-cta-steps li::before { content: counter(s, decimal-leading-zero); font-family: 'Space Mono', monospace; font-size: .62rem; letter-spacing: .2em; color: var(--gold); }
     .reg-cta-btn { display: block; text-align: center; text-decoration: none; box-sizing: border-box; }
     a.acard-action { text-decoration: none; text-align: center; }
 
@@ -563,7 +604,16 @@
     @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2,1fr); } }
     @media (max-width: 900px) {
       .nav { padding: 0 1.5rem; }
-      .nav-right .nav-link { display: none; }
+      .nav-right { gap: .8rem; }
+      .nav-burger { display: flex; }
+      .nav-links {
+        display: none; position: fixed; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0; padding: .6rem 1.5rem 1.4rem;
+        background: rgba(10,10,10,.97); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border); box-shadow: 0 24px 48px rgba(0,0,0,.55);
+      }
+      .nav.open .nav-links { display: flex; }
+      .nav-links .nav-link { display: block; padding: 1.05rem 0; font-size: .68rem; border-bottom: 1px solid var(--border); }
       .hero { padding: 8rem 1.5rem 4rem; }
       .search-bar { flex-wrap: wrap; }
       .sb-field + .sb-field { border-left: none; border-top: 1px solid var(--border); }
@@ -844,16 +894,19 @@
       <span class="nav-brand">Ancré <em>dans la peau</em></span>
     </a>
     <div class="nav-right">
+      <div class="nav-links" id="nav-links">
       <a href="#explore" class="nav-link" id="nl-explore-fr">Explorer</a>
       <a href="#explore" class="nav-link" id="nl-explore-en" style="display:none">Explore</a>
       <a href="#about" class="nav-link" id="nl-about-fr">À propos</a>
       <a href="#about" class="nav-link" id="nl-about-en" style="display:none">About</a>
       <a href="/artiste" class="nav-link nav-link-artist" id="nl-reg-fr">Je suis artiste</a>
       <a href="/artiste" class="nav-link nav-link-artist" id="nl-reg-en" style="display:none">I'm an artist</a>
+      </div>
       <div class="lang-pill">
         <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
         <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
       </div>
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
   </nav>
 
@@ -1179,7 +1232,8 @@
     </a>
     <div class="foot-links">
       <a href="mailto:info.ancredanslapeau@gmail.com" class="foot-link">info.ancredanslapeau@gmail.com</a>
-      <a href="https://instagram.com/ancredanslapeau" target="_blank" class="foot-link">@ancredanslapeau</a>
+      <a href="https://instagram.com/ancredanslapeau" target="_blank" rel="noopener" class="foot-link">@ancredanslapeau</a>
+      <a href="/confidentialite" class="foot-link"><span class="cfr">Confidentialité</span><span class="cen" style="display:none">Privacy</span></a>
     </div>
     <div class="foot-copy">© 2026 · ancredanslapeau.ca</div>
   </footer>
@@ -1542,6 +1596,17 @@
     }
   };
 
+  /* ───── MENU MOBILE ───── */
+  (function () {
+    const nav = document.getElementById('nav'), btn = document.getElementById('nav-burger');
+    if (!nav || !btn) return;
+    const set = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+    nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 900) set(false); });
+  })();
+
   function setLang(lang) {
     const fr = lang === 'fr';
     document.getElementById('btn-fr').classList.toggle('active', fr);
@@ -1582,6 +1647,7 @@
     document.querySelectorAll('.cfr').forEach(el => el.style.display = fr ? '' : 'none');
     document.querySelectorAll('.cen').forEach(el => el.style.display = fr ? 'none' : '');
     document.documentElement.lang = lang;
+    try { localStorage.setItem('ancre-lang', lang); } catch (e) {}
   }
 
   /* ───── PROFIL OVERLAY ───── */
@@ -1686,5 +1752,23 @@
   loadArtists();
   </script>
 
+
+  <div class="consent" id="consent" role="dialog" aria-label="Confidentialité / Privacy" hidden>
+    <p class="cfr">Nous utilisons un outil de mesure d'audience (Google Analytics) pour améliorer le site, seulement si tu acceptes. <a href="/confidentialite">Politique de confidentialité</a></p>
+    <p class="cen" style="display:none">We use an audience-measurement tool (Google Analytics) to improve the site, only if you accept. <a href="/confidentialite">Privacy policy</a></p>
+    <div class="consent-row">
+      <button type="button" class="ok" onclick="setConsent('yes')"><span class="cfr">Accepter</span><span class="cen" style="display:none">Accept</span></button>
+      <button type="button" onclick="setConsent('no')"><span class="cfr">Refuser</span><span class="cen" style="display:none">Decline</span></button>
+    </div>
+  </div>
+  <script>
+    (function(){var v=null;try{v=localStorage.getItem('ancre-consent');}catch(e){}
+      var el=document.getElementById('consent');if(el&&!v)el.hidden=false;})();
+    function setConsent(v){
+      try{localStorage.setItem('ancre-consent',v);}catch(e){}
+      var el=document.getElementById('consent');if(el)el.hidden=true;
+      if(v==='yes'&&window.loadAnalytics)window.loadAnalytics();
+    }
+  </script>
 </body>
 </html>
